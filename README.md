@@ -1,73 +1,73 @@
-# React + TypeScript + Vite
+# Finance Dashboard UI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Overview
 
-Currently, two official plugins are available:
+A clean and interactive finance dashboard built to visualize personal financial activity. The focus is on clarity, usability, and realistic UI patterns rather than overengineering.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+* **Dashboard Overview**
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+  * Summary cards (Income, Expense, Balance)
+  * Time-based trend visualization (custom SVG line chart)
+  * Category breakdown (bar chart)
 
-## Expanding the ESLint configuration
+* **Transactions**
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+  * List with date, amount, category, and type
+  * Filter by type (income/expense)
+  * Search by category
+  * Empty state handling
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+* **Role-Based UI (Simulated)**
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+  * Viewer: read-only
+  * Admin: can add transactions (UI-level simulation)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+* **Insights**
+
+  * Highest spending category
+  * Net savings
+  * Total transactions
+
+* **UI/UX**
+
+  * Dark/Light theme toggle
+  * Smooth animations (CSS + SVG draw effect)
+  * Responsive layout
+  * Color-coded financial data
+
+## Technical Approach
+
+* Built with React + TypeScript (Vite)
+* Component-based architecture:
+
+  * `Card` (summary)
+  * `Transaction` (table)
+  * `Chart` (custom SVG charts)
+* State managed using React hooks
+* No external charting libraries (custom implementation for flexibility and performance)
+
+## Key Decisions
+
+* Prioritized **readability and UX clarity** over heavy libraries
+* Used **custom SVG charts** to avoid dependency overhead and demonstrate understanding
+* Implemented **theme system using CSS variables** for scalability
+
+## Setup
+
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Future Improvements
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+* Add/edit transaction functionality (modal + form)
+* Persist data using localStorage or API
+* Advanced filtering (date range, category grouping)
+* Export data (CSV/JSON)
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
+
+**Focus:** clean UI, thoughtful interactions, and practical frontend architecture.
